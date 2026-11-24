@@ -260,7 +260,24 @@ const server = http.createServer(async (req, res) => {
       });
     }
   }
-
+  // Icon files we allow the server to send (only these names, nothing else)
+  const ICONS = {
+    '/favicon.ico': 'image/x-icon',
+    '/favicon-32x32.png': 'image/png',
+    '/favicon-16x16.png': 'image/png',
+    '/apple-touch-icon.png': 'image/png',
+  };
+  if (ICONS[url.pathname]) {
+    const file = path.join(__dirname, url.pathname.slice(1));
+    return fs.readFile(file, (err, data) => {
+      if (err) return send(404, { error: 'Not found' });
+      send(200, data, ICONS[url.pathname]);
+    });
+  }
+    // Tell search engines they are welcome to crawl the site
+  if (url.pathname === '/robots.txt') {
+    return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\n', 'text/plain; charset=utf-8');
+  }
   if (url.pathname === '/' || url.pathname === '/index.html') {
     return send(200, fs.readFileSync(path.join(__dirname, 'index.html')), 'text/html; charset=utf-8');
   }
