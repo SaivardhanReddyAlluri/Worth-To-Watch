@@ -6,15 +6,16 @@
 <meta name="description" content="Worth-To-Watch finds YouTube videos worth your time for learning and content creation. It searches YouTube, scores each video on quality and shows only the best, with chapters and a notes box.">
 <link rel="canonical" href="https://worth-to-watch.onrender.com/">
 <title>Worth-To-Watch</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root {
-  --bg: #EDF0F4; --surface: #F8F9FB; --ink: #0F1B2D; --muted: #566277; --line: #CBD2DC;
+  --bg: #ffffff; --surface: #FFFFFF; --ink: #0F1B2D; --muted: #566277; --line: #CBD2DC;
   --accent: #D9342B; --accent-ink: #FFFFFF; --good: #1E7B4F; --warn: #A66A0E; --bad: #B42318;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+ --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+--font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+--font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif;
 }
+/*
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0B1320; --surface: #131E2E; --ink: #E8EDF4; --muted: #93A0B4; --line: #263349;
@@ -22,6 +23,7 @@
     color-scheme: dark;
   }
 }
+*/
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); padding: 20px 16px 56px; }
 .wrap { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
@@ -32,13 +34,13 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02e
 /* header */
 .site-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--font-display); }
-.brand svg { width: 30px; height: 22px; }
+.brand-logo { width: 30px; height: 30px;  }
 .libtop { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; }
 .libtop:hover { border-color: var(--ink); }
-.libtop b { font-family: var(--font-mono); color: var(--accent); }
+.libtop b { font-family: var(--font-mono); color: var(--link); }
 
 .hero h1 { font-size: clamp(36px, 7vw, 68px); font-weight: 800; margin: 8px 0 12px; }
-.hero h1 em { font-style: normal; color: var(--accent); }
+.hero h1 em { font-style: normal; color: var(--link); }
 .hero p { color: var(--muted); font-size: 18px; max-width: 56ch; margin: 0; }
 
 /* form */
@@ -173,7 +175,7 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 .goal:hover span {
   --glow: 0.8;
 }
-.libtop b { color: #B42318; }
+.libtop b { color: #0b1320; }
 
 /* selected buttons stay solid so you can tell them apart */
 .mini[aria-pressed="true"],
@@ -188,7 +190,7 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 <div class="wrap">
   <header class="site-head">
     <div class="brand">
-      <svg viewBox="0 0 30 22" aria-hidden="true"><rect width="30" height="22" rx="6" fill="var(--accent)"/><path d="M12 6.5 L20 11 L12 15.5 Z" fill="var(--accent-ink)"/></svg>
+     <svg class="brand-logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Worth-To-Watch logo"><path d="M4 9 L10.5 24 L16 13 L21.5 24 L28 9"/></svg>
       Worth-To-Watch
     </div>
     <a class="libtop" href="#library">My library <b id="lib-count">0</b></a>
