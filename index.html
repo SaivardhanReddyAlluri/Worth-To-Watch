@@ -158,6 +158,30 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 .how p, .how li { color: var(--muted); line-height: 1.65; margin: 0; }
 .how ul, .how ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .how strong { color: var(--ink); }
+/* ---- Metal look for the small buttons ---- */
+.mini,
+.libtop,
+.goal span {
+  background:
+    radial-gradient(circle at var(--mx, 25%) var(--my, 25%), rgba(255, 255, 255, var(--glow, 0)), transparent 55%),
+    linear-gradient(50deg, #0B1320, #9aa3b0, #f2f4f7, #9aa3b0, #f2f4f7, #0B1320);
+  color: #0B1320;
+  border: 1px solid #9aa3b0;
+}
+.mini:hover,
+.libtop:hover,
+.goal:hover span {
+  --glow: 0.8;
+}
+.libtop b { color: #B42318; }
+
+/* selected buttons stay solid so you can tell them apart */
+.mini[aria-pressed="true"],
+.goal input:checked + span {
+  background: #0B1320;
+  color: #FFFFFF;
+  border-color: #9aa3b0;
+}
 </style>
 </head>
 <body>
@@ -597,7 +621,7 @@ $('form').addEventListener('submit', function (e) {
     .then(function () { btn.disabled = false; btn.textContent = 'Find the best videos'; });
 });
 document.addEventListener('mousemove', function (e) {
-  var b = e.target.closest('.btn');
+  var b = e.target.closest('.btn, .mini, .libtop, .goal');
   if (!b) return;
   var rect = b.getBoundingClientRect();
   var x = e.clientX - rect.left;
