@@ -3,7 +3,8 @@
 <head>
 <meta name="google-site-verification" content="nVZivHrNFeV9MI6JvgHSVyVm5Yo_Y4r0VLFXeUt5dRU" />
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Worth-To-Watch finds YouTube videos worth your time for learning and content creation. It searches YouTube, scores each video on quality and shows only the best, with chapters and a notes box.">
+<link rel="canonical" href="https://worth-to-watch.onrender.com/">
 <title>Worth-To-Watch</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -149,6 +150,14 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
   .lib-actions { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+/* How it works section */
+.how { display: grid; gap: 18px; max-width: 760px; }
+.how h2 { font-size: clamp(26px, 4vw, 36px); }
+.how h3 { font-size: 20px; margin-top: 10px; }
+.how h4 { font: 600 16px var(--font-body); margin: 6px 0 0; color: var(--ink); }
+.how p, .how li { color: var(--muted); line-height: 1.65; margin: 0; }
+.how ul, .how ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.how strong { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -207,7 +216,45 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
     </div>
     <div class="lib-list" id="lib-list"></div>
   </section>
+  <section class="how" id="how-it-works" aria-labelledby="how-title">
+    <h2 id="how-title">How Worth-To-Watch works</h2>
+    <p>Searching YouTube for something to learn gives you hundreds of results, and the top ones are often the most popular, not the most useful. Worth-To-Watch searches YouTube for you, checks every video against a set of quality signals, and shows only the few that are worth your time. It is free to use and needs no account.</p>
 
+    <h3>Four steps</h3>
+    <ol>
+      <li><strong>Type a topic.</strong> For example "linear algebra" or "color grading in Premiere Pro".</li>
+      <li><strong>Choose your goal.</strong> Learn a skill, study for an exam, make content, go deep, or get a quick answer. The goal changes how videos are searched and which video length counts as ideal.</li>
+      <li><strong>Pick your level and language.</strong> Beginner, intermediate or advanced, in English or Hindi.</li>
+      <li><strong>Watch, save and take notes.</strong> Play any video on the page, keep your favorites, and write notes next to the video.</li>
+    </ol>
+
+    <h3>How a video is scored</h3>
+    <p>Every video gets a score from 0 to 100, built from these signals:</p>
+    <ul>
+      <li><strong>Audience approval, 30 points.</strong> The share of viewers who liked the video.</li>
+      <li><strong>Views per month, 15 points.</strong> Whether people are still watching it, not only how many watched it once.</li>
+      <li><strong>Chapters and description, 15 points.</strong> Videos with timestamps and a useful description are easier to learn from.</li>
+      <li><strong>Discussion, 10 points.</strong> How many viewers commented, compared with how many watched.</li>
+      <li><strong>Channel size, 10 points.</strong> A small boost for established channels.</li>
+      <li><strong>Length fit, 10 points.</strong> Quick answers favor short videos. Learning a skill or going deep favors longer ones.</li>
+      <li><strong>Freshness, 10 points.</strong> Newer videos score higher, and faster for software tutorials that go out of date.</li>
+      <li><strong>Clickbait penalty, up to minus 15.</strong> Shouting titles and hype words lose points.</li>
+    </ul>
+    <p>Videos under one minute are skipped. Only videos that score 45 or more are shown, best first, up to eight per search. A score of 75 or above is marked "Worth it", and 55 to 74 is marked "Skim first". A high score is a guide to the best candidates. It does not prove that a video is accurate.</p>
+
+    <h3>Taking notes from a video</h3>
+    <p>Open a video and you will find an outline built from the creator's chapters, when the video has them. Click a chapter to jump to that part. The notes box next to it saves automatically. The "Start from outline" button builds a ready structure with a main heading, subtopics and bullet points, and you can copy your notes or download them as a text file.</p>
+
+    <h3>Common questions</h3>
+    <h4>Is Worth-To-Watch free?</h4>
+    <p>Yes. There is no account and nothing to pay.</p>
+    <h4>Where are my saved videos and notes kept?</h4>
+    <p>In your own browser on the device you are using. They are not sent to a server, so they will not appear on another device, and clearing your browser data removes them.</p>
+    <h4>Why does search sometimes say the daily limit is reached?</h4>
+    <p>The site uses YouTube's free search allowance, which is shared by all visitors and resets once a day. If it runs out, try again later. Your saved videos and notes still work.</p>
+    <h4>Why can't some videos play on the page?</h4>
+    <p>Some creators do not allow their videos to play outside YouTube. Use the "Open on YouTube" link in the player.</p>
+  </section>
   <footer>Scores come from public YouTube numbers: like rate, comments, views per month, channel size, chapters, length fit, freshness and clickbait signals. They guide you to the best candidates. They do not prove a video is accurate.</footer>
 </div>
 
