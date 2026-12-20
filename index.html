@@ -34,9 +34,11 @@ h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.02e
 /* header */
 .site-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--font-display); }
-.brand-logo {
-  display: block; /* prevents extra inline spacing */
-  margin-left: -4px; /* tweak between -2px and -8px until it lines up */
+.logo-hit{ display: inline-flex; width: 34px; height: 34px; }
+.brand-logo { width: 34px; height: 34px; transition: transform 1s cubic-bezier(0.34, 2.2, 0.1, 1); }
+.logo-hit:hover .brand-logo { transform: scale(0.55); transition: transform 0.9s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo, .logo-hit:hover .brand-logo { transition: none; }
 }
 .libtop { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; }
 .libtop:hover { border-color: var(--ink); }
@@ -193,10 +195,12 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 <div class="wrap">
   <header class="site-head">
     <div class="brand">
+      <span class="logo-hit">
      <?xml version="1.0" encoding="UTF-8"?>
 <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" width="44" height="44" aria-label="Worth-To-Watch logo">
   <path d="M73.59 9.13C79.04 7.39 82.28 16.92 83.84 20.64C84.42 22.03 84.89 24.13 86.43 24.76C88.12 25.46 90.21 25.61 91.98 26.18C94.87 27.11 98.02 28.65 100.61 30.23C109.82 35.83 116.37 44.63 119.76 54.77C120.95 58.34 121.42 62.43 121.75 66.17C121.88 67.69 121.47 70.04 122.15 71.4C122.63 72.38 129.05 74.03 130.52 75.31C131.89 76.5 132.03 78.17 132.22 79.85C132.62 83.43 133.06 90.36 131.86 93.73C130.99 96.16 128.4 97.23 126.13 97.92C125.25 98.19 122.56 98.78 122.15 99.6C121.51 100.87 121.93 103.11 121.93 104.5C121.93 108.38 122.64 113.06 121.69 116.83C119.84 124.18 110.19 128.93 104.4 133.24C102.05 134.99 99.45 137.34 96.44 137.87C93.01 138.47 89.3 138.17 85.83 138.17C79.83 138.17 73.83 138.17 67.83 138.17C63.34 138.17 57.43 139.13 53.1 137.76C48.15 136.21 44.15 132.11 40 129.17C36.21 126.48 31.45 123.83 29.23 119.6C27.03 115.41 28.07 109.39 28.07 104.83C28.07 103.36 28.52 100.95 27.85 99.6C27.22 98.34 20.95 97.28 19.41 95.74C16.69 93 17.14 81.19 18.07 77.52C18.9 74.26 23.07 73.68 25.61 72.45C26.25 72.13 27.52 72.08 27.85 71.4C28.76 69.57 27.96 66.36 28.17 64.33C28.6 60.01 29.67 55.68 31.16 51.63C34.92 41.36 43.53 32.78 53.32 28.17C55.84 26.99 58.44 26.04 61.11 25.24C62.08 24.95 63.13 25.06 64.01 24.5C65.21 23.75 65.64 21.88 66.16 20.64C67.47 17.51 70.1 10.24 73.59 9.13ZM50.6 62.16C48.62 62.46 47.01 63.44 45.52 64.69C35.56 72.98 43.7 88.15 56.14 84.92C69.73 81.38 65.21 59.96 50.6 62.16ZM95.27 62.15C88.29 63.03 83.9 71.19 86.18 77.66C88.25 83.55 94.91 86.53 100.77 84.89C114.36 81.08 109.72 60.33 95.27 62.15ZM36.58 104.05C35.82 104.54 36.25 107.34 36.25 108.17C36.27 112.54 45.96 115.42 49.52 116.65C51.9 117.47 54.52 117.72 56.99 118.17C71.31 120.78 84.05 119.8 98.19 117.1C102.44 116.29 106.82 114.61 110.47 112.3C111.74 111.5 113.49 110.83 113.74 109.17C113.87 108.3 114.19 104.54 113.42 104.05C112.64 103.54 111.67 104.58 111.07 104.89C108.97 105.99 106.79 106.93 104.57 107.76C97.31 110.46 88.59 111.8 80.83 111.99C70.1 112.26 58.76 111.95 48.46 108.75C45.42 107.8 42.44 106.68 39.63 105.2C38.97 104.86 37.35 103.55 36.58 104.05Z" fill="currentColor" fill-rule="evenodd" />
 </svg>
+</span>
       Worth-To-Watch
     </div>
     <a class="libtop" href="#library">My library <b id="lib-count">0</b></a>
