@@ -3,6 +3,7 @@
 <head>
 <meta name="google-site-verification" content="nVZivHrNFeV9MI6JvgHSVyVm5Yo_Y4r0VLFXeUt5dRU" />
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale-1">
 <meta name="description" content="Worth-To-Watch finds YouTube videos worth your time for learning and content creation. It searches YouTube, scores each video on quality and shows only the best, with chapters and a notes box.">
 <link rel="canonical" href="https://worth-to-watch.onrender.com/">
 <title>Worth-To-Watch</title>
@@ -39,11 +40,14 @@ h1, h2, h3 { font-family:
 /* header */
 .site-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--font-display); }
-.logo-hit{ display: inline-flex; width: 34px; height: 34px; }
+.logo-hit { display: inline-flex; width: 34px; height: 34px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .brand-logo { width: 34px; height: 34px; transition: transform 1s cubic-bezier(0.34, 2.2, 0.1, 1); }
-.logo-hit:hover .brand-logo { transform: scale(0.55); transition: transform 0.9s ease-out; }
+.logo-hit:active .brand-logo { transform: scale(0.55); transition: transform 0.9s ease-out; }
+@media (hover: hover) {
+   .logo-hit:hover .brand-logo { transform: scale(0.55); transition: transform 0.9s ease-out; }
+  }
 @media (prefers-reduced-motion: reduce) {
-  .brand-logo, .logo-hit:hover .brand-logo { transition: none; }
+  .brand-logo, .logo-hit:hover .brand-logo, .logo-hit:active .brand-logo { transition: none;}  
 }
 .libtop { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 999px; }
 .libtop:hover { border-color: var(--ink); }
@@ -208,7 +212,7 @@ footer { font-size: 13px; color: var(--muted); max-width: 70ch; }
 .mini.tgl[aria-pressed="true"]:hover { background: #0077ed; }
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <div class="wrap">
   <header class="site-head">
     <div class="brand">
