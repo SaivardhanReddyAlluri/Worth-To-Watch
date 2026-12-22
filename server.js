@@ -233,15 +233,56 @@ function demoData(q) {
   return { videos, channels };
 }
 
-/* ---------- 6. The web server ---------- */
+/* ---------- 6. Security helpers (CORS + Rate Limit) ---------- */
+const ALLOWED_ORIGINS = [
+  'https://worth-to-watch.onrender.com',
+  'http://localhost:3000',
+  'http://localhost:5500',
+  // If you move your frontend to a Static Site later, add its URL here
+];
+
+const hits = new Map();
+const LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes
+const MAX_REQUESTS = 50; // Max 50 searches per IP every 15 mins
+
+function isRateLimited(req) {
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > LIMIT_WINDOW) {
+    hits.set(ip, { count: 1, start: now });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > MAX_REQUESTS;
+}
+
+/* ---------- 7. The web server ---------- */
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  const origin = req.headers.origin;
+  const corsHeaders = {};
+
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    corsHeaders['Access-Control-Allow-Origin'] = origin;
+    corsHeaders['Access-Control-Allow-Methods'] = 'GET, OPTIONS';
+  }
+
+  // Handle browser preflight checks
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, corsHeaders);
+    return res.end();
+  }
+
   const send = (code, body, type = 'application/json') => {
-    res.writeHead(code, { 'Content-Type': type });
+    res.writeHead(code, { 'Content-Type': type, ...corsHeaders });
     res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
   };
 
   if (url.pathname === '/api/search') {
+    if (isRateLimited(req)) {
+      return send(429, { error: 'Too many searches. Please wait a few minutes and try again.' });
+    }
     const q = (url.searchParams.get('q') || '').trim().slice(0, 100);
     if (!q) return send(400, { error: 'Type a topic first.' });
     try {
@@ -253,13 +294,16 @@ const server = http.createServer(async (req, res) => {
       });
       return send(200, data);
     } catch (e) {
-      console.error(e.message);
+      console.error('YouTube API Error:', e.message);
       const quota = /quota/i.test(e.message);
       return send(e.status || 500, {
-        error: quota ? 'Daily YouTube quota used up. It resets at midnight Pacific time.' : e.message,
+        error: quota
+          ? 'Daily YouTube quota used up. It resets at midnight Pacific time.'
+          : 'Could not load videos right now. Please try again.',
       });
     }
   }
+
   // Icon files we allow the server to send (only these names, nothing else)
   const ICONS = {
     '/favicon.ico': 'image/x-icon',
@@ -274,7 +318,8 @@ const server = http.createServer(async (req, res) => {
       send(200, data, ICONS[url.pathname]);
     });
   }
-    // Tell search engines they are welcome to crawl the site
+
+  // Tell search engines they are welcome to crawl the site
   if (url.pathname === '/robots.txt') {
     return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\n', 'text/plain; charset=utf-8');
   }
