@@ -164,14 +164,14 @@ function scoreVideo(v, channel, goal) {
 }
 
 /* ---------- 4. The search pipeline ---------- */
-const cache = new Map(); // saves API quota: same search within an hour is free
+const cache = new Map(); // saves API quota: same search within 24 hrs is free
 const HOUR = 3600 * 1000;
 
 async function findVideos({ q, goal, level, lang }) {
   const words = [q, GOAL_WORDS[goal] || '', level || ''].filter(Boolean).join(' ');
-  const cacheKey = JSON.stringify([words, goal, lang]);
+  const cacheKey = JSON.stringify([words.toLowerCase(), goal, lang]);
   const hit = cache.get(cacheKey);
-  if (hit && Date.now() - hit.at < HOUR) return { ...hit.data, cached: true };
+  if (hit && Date.now() - hit.at < 24 * HOUR) return { ...hit.data, cached: true };
 
   let videos, channels;
   if (DEMO) {
@@ -180,12 +180,16 @@ async function findVideos({ q, goal, level, lang }) {
     const search = await yt('search', {
       part: 'snippet', type: 'video', maxResults: 30, q: words,
       relevanceLanguage: lang === 'any' ? '' : lang,
-      videoDuration: goal === 'deep' || goal === 'learn' ? 'long' : '',
+      videoDuration: goal === 'deep' ? 'long' : '',
       safeSearch: 'moderate',
       videoEmbeddable: 'true', // only videos that can play inside our site
     });
     const ids = search.items.map((i) => i.id.videoId).filter(Boolean);
-    if (!ids.length) return { query: words, results: [], skipped: 0, demo: false };
+    if (!ids.length) {
+  const empty = { query: words, results: [], skipped: 0, demo: false };
+  cache.set(cacheKey, { at: Date.now(), data: empty });
+  return empty;
+}
     const detail = await yt('videos', { part: 'snippet,statistics,contentDetails', id: ids.join(',') });
     videos = detail.items;
     const chIds = [...new Set(videos.map((v) => v.snippet.channelId))];
@@ -248,6 +252,7 @@ const LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes
 const MAX_REQUESTS = 50; // Max 50 searches per IP every 15 mins
 
 function isRateLimited(req) {
+  console.log('visior:', req.headers['x-forwarded-for']);
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   const now = Date.now();
   const entry = hits.get(ip);
@@ -262,7 +267,9 @@ function isRateLimited(req) {
 
 /* ---------- 7. The web server ---------- */
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
+  let url;
+try { url = new URL(req.url, 'http://localhost'); }
+catch (e) { res.writeHead(400); return res.end(); }
   const origin = req.headers.origin;
   const corsHeaders = {};
 
