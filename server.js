@@ -236,6 +236,7 @@ function demoData(q) {
 /* ---------- 6. Security helpers (CORS + Rate Limit) ---------- */
 const ALLOWED_ORIGINS = [
   'https://worth-to-watch.onrender.com',
+  'https://worth-to-watch-site.onrender.com',
   'http://localhost:3000',
   'http://localhost:5500',
   // If you move your frontend to a Static Site later, add its URL here
