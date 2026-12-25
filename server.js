@@ -326,6 +326,9 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === '/robots.txt') {
     return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\n', 'text/plain; charset=utf-8');
   }
+  if (url.pathname === '/health') {
+    return send(200, 'ok', 'text/plain');
+  }
   if (url.pathname === '/' || url.pathname === '/index.html') {
     res.writeHead(301, { Location: 'https://worth-to-watch-site.onrender.com'});
     return res.end();
