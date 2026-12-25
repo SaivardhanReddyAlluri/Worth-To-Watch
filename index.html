@@ -661,7 +661,7 @@ $('form').addEventListener('submit', function (e) {
   stopPreview();
   out.innerHTML = '<div class="results"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   var qs = new URLSearchParams({ q: topic, goal: goal, level: $('level').value, lang: $('lang').value });
-  fetch('(https://worth-to-watch.onrender.com/api/search)?' + qs)
+  fetch('https://worth-to-watch.onrender.com/api/search?' + qs)
     .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong'); return d; }); })
     .then(function (d) {
       var html = '';
