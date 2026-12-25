@@ -200,6 +200,7 @@ async function findVideos({ q, goal, level, lang }) {
     .sort((a, b) => b.score - a.score);
   const results = scored.filter((r) => r.score >= 45).slice(0, 8);
   const data = { query: words, results, skipped: scored.length - results.length, demo: DEMO };
+  if (cache.size > 500) cache.clear();
   cache.set(cacheKey, { at: Date.now(), data });
   return data;
 }
@@ -251,6 +252,7 @@ function isRateLimited(req) {
   const now = Date.now();
   const entry = hits.get(ip);
   if (!entry || now - entry.start > LIMIT_WINDOW) {
+    if (hits.size > 2000) hits.clear();
     hits.set(ip, { count: 1, start: now });
     return false;
   }
@@ -325,7 +327,8 @@ const server = http.createServer(async (req, res) => {
     return send(200, 'User-agent: *\nAllow: /\nDisallow: /api/\n', 'text/plain; charset=utf-8');
   }
   if (url.pathname === '/' || url.pathname === '/index.html') {
-    return send(200, fs.readFileSync(path.join(__dirname, 'index.html')), 'text/html; charset=utf-8');
+    res.writeHead(301, { Location: 'https://worth-to-watch-site.onrender.com'});
+    return res.end();
   }
   send(404, { error: 'Not found' });
 });
