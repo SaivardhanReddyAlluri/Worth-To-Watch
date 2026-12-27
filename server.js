@@ -244,8 +244,9 @@ const ALLOWED_ORIGINS = [
   'https://worth-to-watch-site.onrender.com',
   'http://localhost:3000',
   'http://localhost:5500',
-  // If you move your frontend to a Static Site later, add its URL here
+  'http://127.0.0.1:5500',
 ];
+  // If you move your frontend to a Static Site later, add its URL here
 
 const hits = new Map();
 const LIMIT_WINDOW = 15 * 60 * 1000; // 15 minutes

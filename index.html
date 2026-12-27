@@ -10,7 +10,7 @@
 <!--Social share preview (WhatsApp, LinkedIn, Discord)-->
 
 <meta property="og:title" content="Worth-To-Watch - Smart Educational YouTube search">
-<meta property="og.description" content="Skip the clickbait. Search and rank educational YouTube videos by quality, chapters, and your learning goal.">
+<meta property="og:description" content="Skip the clickbait. Search and rank educational YouTube videos by quality, chapters, and your learning goal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://worth-to-watch-site.onrender.com/">
 <meta name="twitter:card" content="summary">
@@ -140,8 +140,54 @@ input[type="text"], select { font: inherit; color: var(--ink); background: var(-
 .lib-empty { border: 1px dashed var(--line); border-radius: 12px; padding: 22px; text-align: center; color: var(--muted); }
 
 /* player */
-dialog { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: var(--surface); color: var(--ink); width: min(960px, 94vw); max-height: 94vh; overflow: auto; }
-dialog::backdrop { background: rgba(5, 10, 20, 0.72); }
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(960px, 94vw);
+  max-height: 94vh;
+  overflow: auto;
+  opacity: 0;
+  transform: scale(0.95);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+dialog::backdrop {
+  background: rgba(5, 10, 20, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background 0.25s ease,
+    backdrop-filter 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background: rgba(5, 10, 20, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  dialog[open]::backdrop {
+    background: rgba(5, 10, 20, 0);
+    backdrop-filter: blur(0px);
+  }
+}
 .p-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
 .p-head > div { min-width: 0; }
 .p-head h2 { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
@@ -746,6 +792,41 @@ renderLib();
   document.addEventListener('pointercancel', release);
   document.addEventListener('pointerleave', release);
 })();
+/* Keyboard shortcuts: Esc to close video, / to focus search */
+window.addEventListener('keydown', function (e) {
+  // Press Esc to close the video player
+  if (e.key === 'Escape') {
+    var closeBtn = document.getElementById('p-close');
+    if (closeBtn && closeBtn.getBoundingClientRect().width > 0) {
+      closeBtn.click();
+    }
+    return;
+  }
+
+  // Press / to jump straight to the search box (unless typing in a text field)
+  if (e.key === '/' || e.code === 'Slash') {
+    var el = document.activeElement;
+    var isTyping =
+      el &&
+      (el.tagName === 'TEXTAREA' ||
+        el.isContentEditable ||
+        (el.tagName === 'INPUT' &&
+          el.type !== 'radio' &&
+          el.type !== 'checkbox' &&
+          el.type !== 'button' &&
+          el.type !== 'submit'));
+
+    if (isTyping) return;
+
+    var searchInput = document.getElementById('topic');
+    if (searchInput) {
+      e.preventDefault();
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      searchInput.focus();
+      searchInput.select();
+    }
+  }
+}, true);
 </script>
 </body>
 </html>
